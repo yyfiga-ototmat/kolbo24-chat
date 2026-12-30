@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>כלבו 24 · שירות לקוחות</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <h1>כלבו 24</h1>
+        <span class="sub">שירות לקוחות</span>
+      </div>
+      <button id="newChat" class="ghost" type="button" hidden>שיחה חדשה</button>
+    </header>
+
+    <section id="start" class="start">
+      <form id="startForm" class="card" autocomplete="off">
+        <h2>שלום! איך קוראים לך?</h2>
+        <label class="sr-only" for="nameInput">השם שלך</label>
+        <input id="nameInput" type="text" maxlength="30" required placeholder="השם שלך" autocomplete="given-name">
+        <button type="submit" class="primary">התחל שיחה</button>
+      </form>
+    </section>
+
+    <section id="chat" class="chat" hidden>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="sendForm" class="send" autocomplete="off">
+        <label class="sr-only" for="msgInput">הודעה</label>
+        <input id="msgInput" type="text" maxlength="1000" placeholder="כתבו הודעה…" autocomplete="off">
+        <button id="sendBtn" type="submit" class="primary">שליחה</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

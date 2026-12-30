@@ -1,0 +1,44 @@
+# צ'אט כלבו 24: קונטיינר נפרד, שמתחבר ל-Traefik הקיים בשרת.
+# לא נוגע בהגדרות של n8n או של Traefik.
+# שם הרשת (n8n_default) ושמות נקודות הכניסה (web, websecure) והתעודה
+# (mytlschallenge) נלקחו מההגדרות הקיימות של n8n בשרת.
+
+services:
+  kolbo24-chat:
+    image: node:22-alpine
+    container_name: kolbo24-chat
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.js"]
+    user: node
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    volumes:
+      - ./app:/app:ro
+    env_file:
+      - .env
+    networks:
+      - n8n_default
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=n8n_default
+      # HTTPS
+      - traefik.http.routers.kolbo24.rule=Host(`srv1776169.hstgr.cloud`)
+      - traefik.http.routers.kolbo24.entrypoints=websecure
+      - traefik.http.routers.kolbo24.tls=true
+      - traefik.http.routers.kolbo24.tls.certresolver=mytlschallenge
+      - traefik.http.routers.kolbo24.service=kolbo24
+      - traefik.http.services.kolbo24.loadbalancer.server.port=3000
+      # הפניה מ-HTTP ל-HTTPS
+      - traefik.http.routers.kolbo24-http.rule=Host(`srv1776169.hstgr.cloud`)
+      - traefik.http.routers.kolbo24-http.entrypoints=web
+      - traefik.http.routers.kolbo24-http.middlewares=kolbo24-https
+      - traefik.http.middlewares.kolbo24-https.redirectscheme.scheme=https
+
+networks:
+  n8n_default:
+    external: true
